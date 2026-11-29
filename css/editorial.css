@@ -935,3 +935,19 @@ html { scroll-behavior: smooth; scroll-padding-top: 24px; }
   border-radius: 12.5% / 5.8%; box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.08);
 }
 @media (min-width: 900px) { .e-mfo-pair { gap: 24px; } }
+
+/* Arbeit 04: Icon-Editor als Video (Dialog 528 pt, 2x). Rundung nur per CSS, nichts eingebrannt → keine Blitzer an den Ecken */
+.e-video--dialog {
+  max-width: 528px;
+  margin: 0 auto;
+  aspect-ratio: auto;
+  border-radius: 8px;
+  background-color: transparent;
+  object-fit: cover;
+  box-shadow: 0 12px 32px rgba(37, 40, 34, 0.14), 0 2px 6px rgba(37, 40, 34, 0.08);
+}
+@media (min-width: 900px) { .e-video--dialog { border-radius: 12px; } }
+:root[data-theme="dark"] .e-video--dialog { box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.08), 0 12px 32px rgba(0, 0, 0, 0.4); }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .e-video--dialog { box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.08), 0 12px 32px rgba(0, 0, 0, 0.4); }
+}
