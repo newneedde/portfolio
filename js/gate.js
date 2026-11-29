@@ -242,6 +242,20 @@
       img.src = img.getAttribute("data-still");
     });
   }
+  // Neue Arbeit immer von oben: ohne sanftes Scrollen (html { scroll-behavior: smooth } würde auf Mobile
+  // vom Seitenende her animieren und durch Nachladen/Layoutwechsel mitten auf der Seite stehen bleiben)
+  function toTop() {
+    var st = document.documentElement.style, prev = st.scrollBehavior;
+    st.scrollBehavior = "auto";
+    window.scrollTo(0, 0);
+    // nach dem Aufbau (Bilder, Videos, Schriften) noch einmal festhalten
+    requestAnimationFrame(function () {
+      window.scrollTo(0, 0);
+      requestAnimationFrame(function () { window.scrollTo(0, 0); st.scrollBehavior = prev; });
+    });
+  }
+  if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+
   function place(next, keepPosition, title) {
     stillImages(next);
     var docEl = document.documentElement;
@@ -262,7 +276,7 @@
     if (!keepPosition) {
       var h1 = next.querySelector("h1");
       if (h1 && next !== gateMain) { h1.setAttribute("tabindex", "-1"); h1.focus({ preventScroll: true }); }
-      window.scrollTo(0, 0);
+      toTop();
     } else {
       window.scrollTo(0, Math.round(ratio * Math.max(0, docEl.scrollHeight - window.innerHeight)));
     }
