@@ -1,4 +1,4 @@
-/* Hell/Dunkel-Schalter (Symbol: Lucide sun/moon, lucide.dev, ISC-Lizenz).
+/* Hell/Dunkel- und Ansicht-Schalter (Symbole: Lucide sun/moon, rows-3/columns-2, lucide.dev, ISC-Lizenz).
    <html data-theme="light|dark"> oder ohne Attribut = Systemeinstellung; Wahl im Browser gemerkt (localStorage „mode“).
    Ersetzt den Platzhalter #theme-toggle. Bei jedem Wechsel feuert das Dokument „themechange“ (detail.mode). */
 (function () {
@@ -25,6 +25,33 @@
   toggle.type = "button";
   toggle.className = "bar-btn bar-btn--mode";
   toggle.id = "theme-toggle";
+  // Ansicht „Editorial“ / „Kompakt“ (data-layout="split"), gemerkt in localStorage „layout“
+  var L = en ? { toSplit: "Switch to compact view", toEditorial: "Switch to editorial view" }
+             : { toSplit: "Zur kompakten Ansicht wechseln", toEditorial: "Zur Editorial-Ansicht wechseln" };
+  var ROWS = '<svg class="lucide lucide-rows-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M21 9H3"/><path d="M21 15H3"/></svg>';
+  var COLS = '<svg class="lucide lucide-columns-2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M12 3v18"/></svg>';
+  var lay = document.createElement("button");
+  lay.type = "button";
+  lay.className = "bar-btn bar-btn--layout";
+  lay.id = "layout-toggle";
+  function isSplit() { return root.getAttribute("data-layout") === "split"; }
+  function renderLayout() {
+    var s = isSplit();
+    lay.innerHTML = s ? COLS : ROWS; // Symbol zeigt die aktuelle Ansicht (wie Sonne/Mond)
+    lay.setAttribute("aria-label", s ? L.toEditorial : L.toSplit);
+    lay.setAttribute("title", s ? L.toEditorial : L.toSplit);
+  }
+  lay.addEventListener("click", function () {
+    function run() {
+      var s = !isSplit();
+      if (s) root.setAttribute("data-layout", "split"); else root.removeAttribute("data-layout");
+      try { localStorage.setItem("layout", s ? "split" : "editorial"); } catch (e) {}
+      renderLayout();
+    }
+    if (document.startViewTransition && !reduce) document.startViewTransition(run); else run();
+  });
+  renderLayout();
+  end.appendChild(lay);
   end.appendChild(toggle);
   slot.replaceWith(end);
 

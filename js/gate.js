@@ -296,6 +296,7 @@
       title = w.title;
     }
     next.insertBefore(workNav(n), next.firstChild);
+    next.classList.add("e-ref--hero2"); // Ansicht „Kompakt“: Titel links, Titelbild rechts
     place(next, keepPosition, title);
   }
 

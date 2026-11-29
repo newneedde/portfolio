@@ -35,6 +35,14 @@
   src: url("../fonts/geist-latin-500-normal.woff2") format("woff2");
 }
 
+@font-face {
+  font-family: "Geist";
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+  src: url("../fonts/geist-latin-700-normal.woff2") format("woff2");
+}
+
 /* ---------- Basis (früher start.css): sanftes Scrollen, Fußzeile, Rechtstexte ---------- */
 html { scroll-behavior: smooth; scroll-padding-top: 24px; }
 .page--start { overflow-x: clip; }
@@ -979,4 +987,116 @@ html { scroll-behavior: smooth; scroll-padding-top: 24px; }
 @media (max-width: 899px) {
   .e-mfo-pair--4 { flex-wrap: wrap; }
   .e-mfo-pair--4 .e-mfo-shot { flex: 0 1 calc(50% - 8px); }
+}
+
+
+/* ==========================================================================
+   Ansicht „Kompakt“ (Layout 2, Figma „Layout 2 · Split“): <html data-layout="split">, Schalter neben Hell/Dunkel.
+   Gleiche Texte, Seitenfarben und Rundungen wie „Editorial“ – nur Schrift (Geist Bold statt Instrument Serif),
+   Akzentfarbe (Lila statt Blau) und der Kopf der Arbeiten 04 und 06 (Titel links, Bild rechts im ersten Bildschirm).
+   Kontraste: #9A1DDB auf Papier 5,2 : 1 (kleine Schrift), weiß darauf 5,9 : 1 · #BA31FF 3,75 : 1 (nur große Schrift)
+   · Dunkel #D58CFF auf night/950 7,8 : 1
+   ========================================================================== */
+:root[data-layout="split"] {
+  --e-azure-100: #f0e1fb;
+  --e-azure-300: #d58cff;
+  --e-azure-700: #ba31ff;
+  --e-azure-800: #9a1ddb;
+  --e-night-azure: #2a1c33;
+  --e-serif: var(--e-sans);
+  --e-display-size: 40px;  --e-display-line: 42px;
+  --e-heading-size: 30px;  --e-heading-line: 34px;
+  --e-step-size: 26px;     --e-step-line: 30px;
+  --e-quote-size: 32px;    --e-quote-line: 36px;
+  --e-metric-size: 44px;   --e-metric-line: 46px;
+}
+@media (min-width: 900px) {
+  :root[data-layout="split"] {
+    --e-display-size: 64px;  --e-display-line: 66px;
+    --e-heading-size: 44px;  --e-heading-line: 48px;
+    --e-step-size: 34px;     --e-step-line: 40px;
+    --e-quote-size: 48px;    --e-quote-line: 52px;
+    --e-metric-size: 52px;   --e-metric-line: 54px;
+  }
+}
+:root[data-layout="split"] :is(.e-display, .e-heading, .e-quote, .e-kpi__value, .e-step__title, .gate .heading, .legal h1) {
+  font-weight: 700; letter-spacing: -0.03em;
+}
+:root[data-layout="split"] .e-display .e-it { font-style: normal; }
+
+/* Mini Figure Out: Duotone-Hintergrund in der Akzentfarbe der Ansicht (Lila-Fassung nur in „Kompakt“) */
+.e-mfohero__bg--lila { display: none; }
+:root[data-layout="split"] .e-mfohero__bg--blau { display: none !important; }
+:root[data-layout="split"] .e-mfohero__bg--light.e-mfohero__bg--lila { display: block; }
+:root[data-layout="split"][data-theme="dark"] .e-mfohero__bg--light.e-mfohero__bg--lila { display: none; }
+:root[data-layout="split"][data-theme="dark"] .e-mfohero__bg--dark.e-mfohero__bg--lila { display: block; }
+@media (prefers-color-scheme: dark) {
+  :root[data-layout="split"]:not([data-theme="light"]) .e-mfohero__bg--light.e-mfohero__bg--lila { display: none; }
+  :root[data-layout="split"]:not([data-theme="light"]) .e-mfohero__bg--dark.e-mfohero__bg--lila { display: block; }
+}
+
+/* Kopf aller Arbeiten (Desktop): Titel, Kurztext und Kennzahlen links, Titelbild rechts in einer Bildfläche
+   (Rundung 24 px nur per CSS). Phones dürfen unten über die Fläche hinausragen. */
+@media (min-width: 900px) {
+  :root[data-layout="split"] .e-ref--hero2 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: var(--e-col-gap); align-items: start; }
+  :root[data-layout="split"] .e-ref--hero2 > * { grid-column: 1 / -1; }
+  :root[data-layout="split"] .e-ref--hero2 > .ref-nav { grid-row: 1; }
+  :root[data-layout="split"] .e-ref--hero2 > .e-title { grid-column: 1; grid-row: 2; gap: 24px; padding-bottom: 32px; }
+  :root[data-layout="split"] .e-ref--hero2 .e-kurz { grid-template-columns: 1fr; }
+  :root[data-layout="split"] .e-ref--hero2 .e-kurz .e-lead { font-size: var(--e-body-s-size); line-height: var(--e-body-s-line); font-weight: 400; color: var(--e-text-secondary); }
+  :root[data-layout="split"] .e-ref--hero2 > .e-title + .e-sec { grid-column: 1; grid-row: 3; gap: 16px; padding-top: 0; padding-bottom: 0; }
+  :root[data-layout="split"] .e-ref--hero2 > .e-title + .e-sec .e-kpis { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+
+  /* Bildspalte (Arbeiten mit einzelnem Titelbild: 01, 02, 05, 06) */
+  :root[data-layout="split"] .e-ref--hero2 > .e-title + .e-sec + .e-sec:not(:has(.e-stage--sequence)) {
+    grid-column: 2; grid-row: 2 / 4; align-self: stretch; display: flex; flex-direction: column;
+    padding-top: var(--e-block); padding-bottom: var(--e-block);
+  }
+  :root[data-layout="split"] .e-ref--hero2 > .e-title + .e-sec + .e-sec:not(:has(.e-stage--sequence)) > .e-fig {
+    flex: 1; display: flex; flex-direction: column; gap: 44px; margin: 0; opacity: 1; transform: none;
+  }
+  :root[data-layout="split"] .e-ref--hero2 > .e-title + .e-sec + .e-sec > .e-fig > :first-child { flex: 1; min-height: 520px; }
+  /* 01 Banking: Video füllt die Fläche */
+  :root[data-layout="split"] .e-ref--hero2 .e-aibahero { position: relative; overflow: visible; }  /* Video bringt eigene lila Karte mit */
+  :root[data-layout="split"] .e-ref--hero2 .e-aibahero__video { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; aspect-ratio: auto; object-fit: contain; background-size: contain; background-position: center; background-repeat: no-repeat; }
+  /* 02 Design System: Screenshot auf der Bühnenfläche */
+  :root[data-layout="split"] .e-ref--hero2 .e-fig--screen > img {
+    width: 100%; height: auto; padding: 32px; box-sizing: border-box; object-fit: contain;
+    background: var(--e-bg-stage); border-radius: 24px;
+  }
+  /* 05 Logistik und 06 Mini Figure Out: Hintergrund füllt die Fläche, Phone ragt unten heraus */
+  :root[data-layout="split"] .e-ref--hero2 .e-knhero,
+  :root[data-layout="split"] .e-ref--hero2 .e-mfohero { position: relative; margin: 0; aspect-ratio: auto; overflow: visible; }
+  :root[data-layout="split"] .e-ref--hero2 .e-knhero__bg,
+  :root[data-layout="split"] .e-ref--hero2 .e-mfohero__bg { position: absolute; inset: 0; width: 100%; height: 100%; aspect-ratio: auto; object-fit: cover; border-radius: 24px; }
+  :root[data-layout="split"] .e-ref--hero2 .e-knhero__bg { object-position: 0 50%; }
+  :root[data-layout="split"] .e-ref--hero2 .e-mfohero__bg { object-position: 70% 50%; }
+  :root[data-layout="split"] .e-ref--hero2 .e-knhero__phone,
+  :root[data-layout="split"] .e-ref--hero2 .e-mfohero__phone {
+    left: auto; top: auto; right: 9%; bottom: -6%; height: 92%; width: auto; transform: none;
+  }
+
+  /* Arbeiten mit Ablauf (03, 04): Bild bzw. Video rechts, Ablauf in Spalten darunter */
+  :root[data-layout="split"] .e-ref--hero2 > .e-title + .e-sec + .e-sec:has(.e-stage--sequence),
+  :root[data-layout="split"] .e-ref--hero2 > .e-title + .e-sec + .e-sec > .e-fig:has(.e-stage--sequence),
+  :root[data-layout="split"] .e-ref--hero2 > .e-title + .e-sec + .e-sec .e-stage--sequence { display: contents; }
+  :root[data-layout="split"] .e-ref--hero2:has(> .e-title + .e-sec + .e-sec .e-stage--sequence)::before {
+    content: ""; grid-column: 2; grid-row: 2 / 4; align-self: stretch; margin-top: var(--e-block);
+    background: var(--e-bg-stage); border-radius: 24px;
+  }
+  :root[data-layout="split"] .e-ref--hero2 > .e-title + .e-sec + .e-sec .e-stage--sequence > .e-video--phone {
+    grid-column: 2; grid-row: 2 / 4; align-self: center; justify-self: center; z-index: 1;
+    width: min(236px, 40%); margin-top: var(--e-block);
+  }
+  :root[data-layout="split"] .e-ref--hero2 > .e-title + .e-sec + .e-sec .e-stage--sequence > .e-duo__media {
+    grid-column: 2; grid-row: 2 / 4; align-self: center; z-index: 1; margin-top: var(--e-block); padding: 32px; box-sizing: border-box;
+  }
+  :root[data-layout="split"] .e-ref--hero2 > .e-title + .e-sec + .e-sec .e-stage--sequence > .e-duo__media img { border-radius: 8px; }
+  :root[data-layout="split"] .e-ref--hero2 > .e-title + .e-sec + .e-sec .e-stage--sequence > .e-sequence {
+    grid-column: 1 / -1; grid-row: 4; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); column-gap: 24px; width: auto; margin-top: 48px;
+  }
+  :root[data-layout="split"] .e-ref--hero2 > .e-title + .e-sec + .e-sec .e-stage--sequence > .e-sequence li:last-child { border-bottom: 0; }
+  :root[data-layout="split"] .e-ref--hero2 > .e-title + .e-sec + .e-sec .e-rise .e-sequence li,
+  :root[data-layout="split"] .e-ref--hero2 > .e-title + .e-sec + .e-sec .e-rise .e-duo__media img { opacity: 1; transform: none; }
+  :root[data-layout="split"] .e-ref--hero2 > .e-title + .e-sec + .e-sec > .e-fig:has(.e-stage--sequence) > figcaption { grid-column: 1 / -1; margin: 16px 0 var(--e-block); }
 }

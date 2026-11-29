@@ -13,14 +13,17 @@
   <link rel="alternate" hreflang="en" href="en/">
   <link rel="preload" href="fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/tokens.css?v=20261125">
-  <link rel="stylesheet" href="css/site.css?v=20261129h">
-  <link rel="stylesheet" href="css/editorial.css?v=20261129h">
+  <link rel="stylesheet" href="css/site.css?v=20261129k">
+  <link rel="stylesheet" href="css/editorial.css?v=20261129k">
   <script>
     /* Hell/Dunkel vor dem ersten Rendern setzen – kein Flackern (sonst Systemeinstellung) */
     (function () {
       var m = null;
       try { m = localStorage.getItem("mode"); } catch (e) {}
       if (m === "light" || m === "dark") document.documentElement.setAttribute("data-theme", m);
+      var l = null;
+      try { l = localStorage.getItem("layout"); } catch (e) {}
+      if (l === "split") document.documentElement.setAttribute("data-layout", "split");
     })();
   </script>
 </head>
@@ -84,8 +87,8 @@
       <nav aria-label="Rechtliches"><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></nav>
     </footer>
   </div>
-  <script src="js/theme.js?v=20261129h"></script>
-  <script src="js/site.js?v=20261129h"></script>
-  <script src="js/editorial.js?v=20261129h"></script>
+  <script src="js/theme.js?v=20261129k"></script>
+  <script src="js/site.js?v=20261129k"></script>
+  <script src="js/editorial.js?v=20261129k"></script>
 </body>
 </html>
