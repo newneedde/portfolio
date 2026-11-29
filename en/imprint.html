@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-view="editorial">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -13,21 +13,14 @@
   <link rel="alternate" hreflang="en" href="imprint.html">
   <link rel="preload" href="../fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../css/tokens.css?v=20261125">
-  <link rel="stylesheet" href="../css/site.css?v=20261125e">
-  <link rel="stylesheet" href="../css/start.css?v=20261125">
-  <link rel="stylesheet" href="../css/editorial.css?v=20261125j">
+  <link rel="stylesheet" href="../css/site.css?v=20261129b">
+  <link rel="stylesheet" href="../css/editorial.css?v=20261129b">
   <script>
-    /* Darstellung (Standard Editorial) und Hell/Dunkel vor dem ersten Rendern setzen – kein Flackern */
+    /* Hell/Dunkel vor dem ersten Rendern setzen – kein Flackern (sonst Systemeinstellung) */
     (function () {
-      var d = document.documentElement, v = null, m = null;
-      try {
-        v = localStorage.getItem("view"); m = localStorage.getItem("mode");
-        var t = localStorage.getItem("theme"); // Einstellung bis 11/2026
-        if (!v && t === "editorial") v = "editorial";
-        if (!m && (t === "light" || t === "dark")) m = t;
-      } catch (e) {}
-      if (v !== "bento") d.setAttribute("data-view", "editorial");
-      if (m === "light" || m === "dark") d.setAttribute("data-theme", m);
+      var m = null;
+      try { m = localStorage.getItem("mode"); } catch (e) {}
+      if (m === "light" || m === "dark") document.documentElement.setAttribute("data-theme", m);
     })();
   </script>
 </head>
@@ -38,6 +31,11 @@
       <a class="bar-btn bar-btn--lang" id="lang-toggle" href="../impressum.html" hreflang="de" aria-label="EN – switch to German" title="Deutsch"><svg class="lucide lucide-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg><span class="bar-btn__text">EN</span></a>
       <button class="theme-toggle" id="theme-toggle" type="button">Display</button>
     </div>
+    <nav class="nav" aria-label="Main navigation">
+      <a href="./">Home</a>
+      <a href="./references/">Work</a>
+      <a href="./#contact">Contact</a>
+    </nav>
     <main class="legal" id="inhalt">
       <a href="./"><svg class="arrow arrow--back arrow--link lucide lucide-arrow-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>Back to home</a>
       <h1>Imprint</h1>
@@ -50,13 +48,8 @@
       <p class="body--secondary">This is a translation; the <a href="../impressum.html" hreflang="de" lang="de">German Impressum</a> is the legally binding version.</p>
     </main>
   </div>
-  <nav class="nav" aria-label="Main navigation">
-    <a href="./">Home</a>
-    <a href="./references/">Work</a>
-    <a href="./#contact">Contact</a>
-  </nav>
-  <script src="../js/theme.js?v=20261125"></script>
-  <script src="../js/site.js?v=20261125"></script>
-  <script src="../js/editorial.js?v=20261125g"></script>
+  <script src="../js/theme.js?v=20261129b"></script>
+  <script src="../js/site.js?v=20261129b"></script>
+  <script src="../js/editorial.js?v=20261129b"></script>
 </body>
 </html>

@@ -1,15 +1,12 @@
-/* Darstellung „Editorial“
-   – Startseite: tauscht den Bento-Inhalt gegen die Editorial-Fassung aus <template id="editorial-start">
-   – Navigation: steht im Editorial-Modus als Zeile unter der Schalterleiste (statt schwebender Pille)
+/* Editorial: Bewegung und Hochzählen
+   – Überschriften wortweise einfärben, Abbildungen gestaffelt einblenden
    – Kennzahlen: Plus- und Normalwerte zählen beim ersten Sichtbarwerden kurz hoch,
      Minuswerte (−68 %, −70 %) bleiben stehen. Bei „Bewegung reduzieren“ keine Animation.
-   Wird von gate.js aufgerufen (Editorial.enhance), sobald eine Referenz gerendert ist. */
+   Startseite: beim Laden; Arbeiten: von gate.js (Editorial.enhance), sobald eine Arbeit gerendert ist. */
 (function () {
   var root = document.documentElement;
   var en = (root.lang || "de").slice(0, 2) === "en";
   var reduce = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
-
-  function isEditorial() { return root.getAttribute("data-view") === "editorial"; }
 
   /* ---------- Hochzählen ---------- */
   var DURATION = 900;
@@ -175,58 +172,8 @@
     });
   }
 
-  /* ---------- Navigation verschieben ---------- */
-  var nav = document.querySelector(".nav");
-  var topbar = document.querySelector(".topbar");
-  var navHome = nav ? { parent: nav.parentNode, next: nav.nextSibling } : null;
-  function placeNav() {
-    if (!nav || !topbar) return;
-    if (isEditorial()) {
-      if (nav.previousElementSibling !== topbar) topbar.insertAdjacentElement("afterend", nav);
-    } else {
-      if (nav.parentNode !== navHome.parent) navHome.parent.insertBefore(nav, navHome.next);
-    }
-  }
-
-  /* ---------- Startseite: Inhalt tauschen ---------- */
-  var tpl = document.getElementById("editorial-start");
-  var bentoMain = null, editorialMain = null;
-  function swapStart() {
-    if (!tpl) return;
-    var cur = document.getElementById("inhalt");
-    if (!cur) return;
-    if (isEditorial()) {
-      if (!editorialMain) {
-        editorialMain = tpl.content.firstElementChild.cloneNode(true);
-        // E-Mail-Links wie in site.js zusammensetzen (Vorlage war beim ersten Durchlauf noch nicht im Dokument)
-        Array.prototype.forEach.call(editorialMain.querySelectorAll("a.js-mail"), function (a) {
-          a.setAttribute("href", "mailto:" + a.getAttribute("data-u") + "@" + a.getAttribute("data-d"));
-        });
-      }
-      if (cur !== editorialMain) { bentoMain = cur; cur.replaceWith(editorialMain); enhance(editorialMain); }
-    } else if (bentoMain && cur !== bentoMain) {
-      cur.replaceWith(bentoMain);
-    }
-  }
-
-  function apply() {
-    var docEl = document.documentElement;
-    var ratio = window.scrollY / Math.max(1, docEl.scrollHeight - window.innerHeight);
-    placeNav(); swapStart();
-    if (tpl && window.scrollY > 0) window.scrollTo(0, Math.round(ratio * Math.max(0, docEl.scrollHeight - window.innerHeight)));
-  }
-
-  window.Editorial = { enhance: enhance, isEditorial: isEditorial };
-  var lastView = isEditorial();
-  document.addEventListener("themechange", function () {
-    if (isEditorial() === lastView) return; // nur Hell/Dunkel gewechselt
-    lastView = isEditorial();
-    apply();
-  });
-  apply();
-  // Anker der Startseite (#ansatz …) nach dem Tausch erneut anspringen
-  if (tpl && isEditorial() && location.hash) {
-    var target = document.getElementById(location.hash.slice(1));
-    if (target) target.scrollIntoView();
-  }
+  window.Editorial = { enhance: enhance };
+  // Startseite und Rechtliches: Inhalt liegt schon im Dokument
+  var main = document.querySelector("main.e-main");
+  if (main && !document.getElementById("gate-form")) enhance(main);
 })();

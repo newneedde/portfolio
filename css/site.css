@@ -1,5 +1,6 @@
 /* ==========================================================================
-   Seitenstile – Mobile first (390 px), ab 900 px Bento-Raster aus Web Desktop
+   Grundstile – Mobile first (390 px): Seite, Schalterleiste, Navigation, Zugangsmaske.
+   Gestaltung der Inhalte in editorial.css
    ========================================================================== */
 
 *,
@@ -110,20 +111,12 @@ a.theme-toggle {
 }
 
 .c-full { grid-column: 1 / -1; }
-.c-main { grid-column: 1 / -1; }
-.c-side { grid-column: 1 / -1; }
-.c-third { grid-column: 1 / -1; }
-.c-half { grid-column: span 1; }
 
 @media (min-width: 900px) {
   .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .c-main { grid-column: span 2; }
-  .c-side,
-  .c-third,
-  .c-half { grid-column: span 1; }
 }
 
-/* ---------- Bento-Kachel (Web/Bento-Kachel) ---------- */
+/* ---------- Fläche (Zugangsmaske) ---------- */
 .tile {
   display: flex;
   flex-direction: column;
@@ -136,22 +129,6 @@ a.theme-toggle {
 }
 
 .tile--surface { background: var(--color-bg-surface); }
-.tile--accent { background: var(--color-bg-accent); }
-.tile--warm { background: var(--color-bg-warm); }
-.tile--strong { background: var(--color-bg-strong); color: var(--color-text-on-strong); }
-.tile--kobalt { background: var(--color-bg-kobalt); color: var(--color-text-on-kobalt); }
-
-.tile--tall { min-height: 240px; }
-.tile--metric { min-height: 190px; }
-.tile--rows { gap: 16px; }
-
-@media (min-width: 900px) {
-  .tile--tall { min-height: 360px; }
-  .tile--metric { min-height: 220px; }
-  .tile--text { min-height: 240px; }
-  .tile--wide { min-height: 360px; }
-  .tile--short { min-height: 200px; }
-}
 
 .label {
   font-weight: 400;
@@ -161,16 +138,6 @@ a.theme-toggle {
   letter-spacing: 0.04em;
   text-transform: uppercase;
   color: var(--color-text-secondary);
-}
-.tile--strong .label { color: var(--color-text-on-strong); }
-.tile--kobalt .label { color: var(--color-text-on-kobalt); }
-
-.display {
-  font-size: var(--type-display-size);
-  line-height: var(--type-display-line);
-  letter-spacing: var(--type-display-track);
-  font-weight: 400;
-  overflow-wrap: break-word;
 }
 
 .lead {
@@ -183,21 +150,6 @@ a.theme-toggle {
   font-size: var(--type-body-size);
   line-height: var(--type-body-line);
 }
-
-.metric {
-  font-size: var(--type-metric-size);
-  line-height: var(--type-metric-line);
-  letter-spacing: var(--type-metric-track);
-  font-weight: 300;
-}
-
-.tile__metric-group {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-.tile--metric .body { color: var(--color-text-secondary); }
-.tile--strong.tile--metric .body { color: var(--color-text-on-strong); }
 
 /* Aufzählung: feiner Strich, Folgezeilen fluchten mit dem Text (hängender Einzug) */
 .list {
@@ -228,28 +180,6 @@ a.theme-toggle {
   hyphens: auto;
   hyphenate-limit-chars: 7 3 3;
   overflow-wrap: normal;
-}
-
-/* Große Titel nur an gesetzten Stellen trennen (&shy; im Text, z. B. Video|telefonie) */
-:lang(de) .display { -webkit-hyphens: manual; hyphens: manual; }
-
-/* Zustände der Live Activity: untereinander, ab Tablet zweispaltig */
-.states {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 12px;
-  align-items: start;
-}
-@media (min-width: 700px) {
-  .states { grid-template-columns: 1fr 1fr; gap: 16px; }
-}
-.states img {
-  display: block;
-  width: 100%;
-  height: auto;
 }
 
 /* ---------- Kachel als Link: ganze Fläche klickbar ---------- */
@@ -289,15 +219,6 @@ a.tile:active {
   height: auto;
 }
 
-.code-tile {
-  overflow: hidden;
-  border-radius: var(--radius-xl);
-  background: var(--color-bg-code);
-}
-.code-tile .shot {
-  border-radius: 0;
-}
-
 @media (min-width: 900px) {
   .figure { gap: 22px; }
 }
@@ -334,11 +255,6 @@ a.tile:active {
 .nav a[aria-current="page"] {
   background: var(--color-bg-inverse);
   color: var(--color-text-on-inverse);
-}
-/* Mobile: „Über mich“ und „Lebenslauf“ ausblenden */
-.nav .nav__desktop { display: none; }
-@media (min-width: 600px) {
-  .nav .nav__desktop { display: flex; }
 }
 
 /* ---------- Referenz-Navigation (oben auf jeder Referenzseite) ---------- */
@@ -440,48 +356,17 @@ a.tile:active {
 .gate__request a:hover { text-decoration-thickness: 2px; }
 
 /* ---------- Referenz-Seiten: Handy-Bild-Kachel, Stapel, Textspalte ---------- */
-.stack { display: flex; flex-direction: column; gap: 12px; }
 .body--secondary { color: var(--color-text-secondary); }
-.c-text2 { grid-column: 1 / -1; }
-
-.phone { align-items: center; justify-content: flex-start; gap: 12px; }
-.phone__img {
-  width: 100%;
-  max-width: 280px;
-  height: auto;
-  border-radius: var(--radius-lg);
-}
-.phone .label { align-self: stretch; }
 
 .arrow--back { margin-left: 0; margin-right: 0.15em; }
 /* Pfeil direkt an Link/Knopf-Text (ohne Leerzeichen, damit die Unterstreichung nicht über die Lücke läuft) */
 .arrow--link { margin-left: 0.3em; }
 .arrow--back.arrow--link { margin-left: 0; margin-right: 0.3em; }
 
-@media (min-width: 900px) {
-  .phone { grid-row: span 3; justify-content: flex-start; gap: 22px; }
-  .phone__img { max-width: none; }
-  .c-text2 { grid-column: 2 / span 2; }
-}
-
 /* Programmatisch fokussierte Überschrift (nach dem Entsperren) ohne Rahmen */
 h1[tabindex="-1"]:focus { outline: none; }
 
-/* ---------- Bildpaare (Vorher/Nachher, Light/Dark) und Abschnittslabels ---------- */
-.duo { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--layout-gap); }
-.duo > .tile { min-height: 0; }
-.section-label { padding-top: 16px; }
-@media (min-width: 600px) {
-  .duo { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .duo--editor { grid-template-columns: minmax(0, 498fr) minmax(0, 868fr); }
-}
-@media (min-width: 900px) {
-  .duo--compare { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
-  .section-label { padding-top: 24px; }
-}
-
 /* ---------- Referenz 05 · Banking: Hero, Screen-Reihen, Logowand ---------- */
-.hero-shot { width: 100%; height: auto; }
 
 .screens {
   display: grid;
@@ -491,89 +376,19 @@ h1[tabindex="-1"]:focus { outline: none; }
   padding: 20px;
   border-radius: var(--radius-lg);
 }
-.screens--accent { background: var(--color-bg-accent); }
-.screens--warm { background: var(--color-bg-warm); }
 .screens img { width: 100%; max-width: 262px; height: auto; }
-
-/* Logos sind dunkel: Fläche bleibt auch im Dunkelmodus hell (wie in Figma) */
-.logo-wall {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 28px 12px;
-  align-items: center;
-  justify-items: center;
-  margin: 0;
-  padding: 32px 20px;
-  list-style: none;
-  border-radius: var(--radius-lg);
-  background: light-dark(#ffffff, #f6f5f1);
-}
-.logo-wall img { max-width: 100%; height: auto; } /* Breite aus dem width-Attribut (halbe Exportgröße, 2x scharf) */
 
 @media (min-width: 900px) {
   .screens { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px; padding: 64px 48px; }
-  .logo-wall { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 48px 32px; padding: 56px 48px; }
-}
-
-/* Blättern: einheitlich Zurück (links) und Weiter (rechts) am Ende jeder Referenz */
-.pager {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--layout-gap);
-}
-.pager .tile { min-height: 160px; }
-.pager__num { white-space: nowrap; }
-@media (max-width: 599px) {
-  .pager .lead { font-size: 18px; line-height: 24px; hyphens: auto; }
-}
-@media (min-width: 900px) {
-  .pager .tile { min-height: 200px; }
 }
 
 /* ---------- Darstellungs-Schalter: Automatisch · Hell · Dunkel · Editorial ---------- */
-.theme-switch {
-  display: inline-flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 2px;
-  font-family: var(--font-mono);
-  font-size: var(--type-label-size);
-  line-height: var(--type-label-line);
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  color: var(--color-text-secondary);
-}
-.theme-switch__label { padding: 0 6px 0 16px; }
-.theme-switch button {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  padding: 0 10px;
-  border: 0;
-  border-radius: var(--radius-full);
-  background: transparent;
-  color: var(--color-text-secondary);
-  font: inherit;
-  letter-spacing: inherit;
-  text-transform: inherit;
-  cursor: pointer;
-}
-.theme-switch button:hover { box-shadow: inset 0 0 0 2px var(--color-text-primary); color: var(--color-text-primary); }
-.theme-switch button[aria-pressed="true"] { background: var(--color-bg-surface); color: var(--color-text-primary); }
-.theme-switch__short { display: none; }
-@media (max-width: 599px) {
-  .theme-switch__label { padding-left: 0; }
-  .theme-switch button:has(.theme-switch__short) .theme-switch__long { display: none; }
-  .theme-switch__short { display: inline; }
-}
-/* Schalterleiste liegt über den Deko-Kreisen der Startseite */
 .topbar { position: relative; z-index: 2; }
 
 /* ---------- Schalterleiste (Release 25.11.2026) ----------
-   Eine Zeile, drei Symbol-Knöpfe: links Sprache (Globus + DE/EN, Link auf die Gegenseite),
-   rechts Darstellung (Bento ↔ Editorial) und Hell/Dunkel (Sonne ↔ Mond).
-   Jedes Symbol zeigt den aktuellen Zustand, ein Klick wechselt.
-   Feste Höhe in Bento und Editorial, auf Mobile und Desktop – nichts springt beim Wechsel. */
+   Eine Zeile, zwei Symbol-Knöpfe: links Sprache (Globus + DE/EN, Link auf die Gegenseite),
+   rechts Hell/Dunkel (Sonne ↔ Mond). Das Symbol zeigt den aktuellen Zustand, ein Klick wechselt.
+   Feste Höhe auf Mobile und Desktop. */
 .topbar,
 [data-view="editorial"] .topbar {
   box-sizing: border-box;
@@ -606,29 +421,6 @@ h1[tabindex="-1"]:focus { outline: none; }
 .bar-btn--lang { margin-left: -10px; }
 .bar-btn:hover { box-shadow: inset 0 0 0 2px var(--color-text-primary); }
 .bar-btn svg { flex: none; width: 18px; height: 18px; }
-/* Platzhalter bis theme.js die beiden Knöpfe einsetzt: Breite reservieren, Text nicht zeigen */
-.theme-toggle#theme-toggle { visibility: hidden; width: 92px; min-height: 44px; padding: 0; }
+/* Platzhalter bis theme.js den Hell/Dunkel-Knopf einsetzt: Breite reservieren, Text nicht zeigen */
+.theme-toggle#theme-toggle { visibility: hidden; width: 44px; min-height: 44px; padding: 0; }
 
-/* ---------- Referenz 04: Live Activity als Video (Handy-Kachel) und Ablauf als Text ---------- */
-.phone__video {
-  display: block;
-  aspect-ratio: 786 / 1704;
-  border-radius: 36px;
-  background: #0b1226;
-  object-fit: cover;
-}
-.la-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 18px; }
-.la-steps li { display: grid; grid-template-columns: 2.25rem minmax(0, 1fr); gap: 12px; align-items: baseline; }
-.la-steps__num { font-weight: 600; font-variant-numeric: tabular-nums; color: var(--color-text-secondary); }
-.la-steps__text { display: grid; gap: 4px; }
-.la-steps__title { font-weight: 600; }
-.la-steps__desc { color: var(--color-text-secondary); }
-@media (min-width: 700px) { .la-steps { grid-template-columns: 1fr 1fr; gap: 24px 32px; } }
-
-/* Bankenlogos: optisch ausgeglichen (Breite je Logo als --lw), gleich hohe Zellen als Schutzraum */
-.logo-wall li { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 56px; }
-.logo-wall img { width: calc(var(--lw, 120) * 0.82px); }
-@media (min-width: 900px) {
-  .logo-wall li { min-height: 80px; }
-  .logo-wall img { width: calc(var(--lw, 120) * 1.15px); }
-}

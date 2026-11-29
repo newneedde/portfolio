@@ -2,8 +2,8 @@
    Darstellung „Editorial“ – 1:1 aus Figma „CV 2026“
    Theme-Modus „Editorial“, Responsive-Modi „390“ (Mobile) und „1280“ (Desktop),
    Text-Styles Editorial/* (Instrument Serif + Geist).
-   Aktiv mit <html data-view="editorial">; hell/dunkel über data-theme="light|dark"
-   oder (ohne Attribut) über die Systemeinstellung. Bento bleibt unberührt.
+   <html data-view="editorial"> steht fest in jeder Seite; hell/dunkel über data-theme="light|dark"
+   oder (ohne Attribut) über die Systemeinstellung.
    ========================================================================== */
 
 @font-face {
@@ -35,7 +35,18 @@
   src: url("../fonts/geist-latin-500-normal.woff2") format("woff2");
 }
 
-/* ---------- Tokens (Figma: Primitives + Theme-Modus Editorial) ---------- */
+/* ---------- Basis (früher start.css): sanftes Scrollen, Fußzeile, Rechtstexte ---------- */
+html { scroll-behavior: smooth; scroll-padding-top: 24px; }
+.page--start { overflow-x: clip; }
+.footer { display: flex; flex-wrap: wrap; gap: 12px 32px; justify-content: space-between; padding-top: 72px; color: var(--color-text-secondary); font-size: 15px; }
+.footer nav { display: flex; gap: 24px; }
+.footer a { color: inherit; }
+.legal { max-width: 720px; margin: 0 auto; padding-top: 24px; }
+.legal h1 { font-size: var(--type-display-size); line-height: var(--type-display-line); letter-spacing: var(--type-display-track); font-weight: 400; margin: 28px 0; }
+.legal h2 { font-size: 20px; line-height: 28px; font-weight: 600; margin: 36px 0 8px; }
+.legal p { margin-bottom: 12px; }
+.legal a { color: inherit; }
+
 :root[data-view="editorial"] {
   color-scheme: light;
 
@@ -102,7 +113,7 @@
   --e-stage-pad: 24px 16px;
   --page-pad: 20px;      /* layout/margin */
 
-  /* Bento-Tokens auf Editorial umbiegen (Zugangsmaske, Rechtliches) */
+  /* Grund-Tokens (site.css) auf Editorial umbiegen (Zugangsmaske, Rechtliches) */
   --color-bg-page: var(--e-bg-page);
   --color-bg-surface: var(--e-bg-surface);
   --color-bg-accent: var(--e-bg-highlight);
@@ -146,7 +157,6 @@
     --page-pad: 64px;
   }
 }
-
 
 /* ---------- Editorial Dunkel (Figma: Theme-Modus „Editorial Dunkel“) ----------
    Gilt bei data-theme="dark" oder – ohne feste Wahl – wenn das System dunkel ist.
@@ -390,7 +400,6 @@
 .e-cols { display: grid; gap: 32px; }
 @media (min-width: 900px) {
   .e-cols { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--e-col-gap); }
-  .e-cols--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 .e-col { display: grid; gap: 12px; align-content: start; }
 .e-col h3 { font: inherit; font-size: var(--e-label-size); line-height: var(--e-label-line); font-weight: 500; color: var(--e-text-accent); }
@@ -457,14 +466,6 @@
 .e-stage--phones img { flex: 1 1 130px; max-width: var(--w, 240px); }
 @media (max-width: 599px) {
   .e-stage--phones img { flex-basis: calc(50% - 8px); }
-}
-.e-hero-split { display: grid; gap: 24px; justify-items: center; align-items: center; }
-.e-hero-split > img { max-width: 240px; }
-.e-states { display: grid; gap: 12px; width: 100%; }
-@media (min-width: 700px) { .e-states { grid-template-columns: 1fr 1fr; gap: 16px; } }
-@media (min-width: 900px) {
-  .e-hero-split { grid-template-columns: 300px minmax(0, 1fr); gap: 48px; }
-  .e-hero-split > img { max-width: 300px; }
 }
 .e-compare { display: grid; gap: 24px; width: 100%; align-items: start; }
 @media (min-width: 700px) { .e-compare { grid-template-columns: 1fr 1fr; } }
@@ -612,8 +613,6 @@
 @media (min-width: 900px) {
   .e-hero { grid-template-columns: minmax(0, 1fr) 340px; gap: var(--e-col-gap); align-items: end; }
 }
-.e-tool { display: grid; gap: 16px; align-content: start; }
-.e-tool img { width: 56px; height: 56px; border-radius: 16px; }
 
 /* Zugang (Maske vor dem Entsperren) */
 [data-view="editorial"] .page--gate .grid { display: block; max-width: none; padding-top: 0; }
@@ -667,7 +666,7 @@
 [data-view="editorial"] .legal h2 { font-family: var(--e-serif); font-weight: 400; font-size: var(--e-step-size); line-height: var(--e-step-line); }
 [data-view="editorial"] .legal a { color: var(--e-text-accent); }
 
-/* Deutsche Trennung wie im Bento-Stil */
+/* Deutsche Trennung */
 :lang(de) .e-body, :lang(de) .e-small, :lang(de) .e-lead, :lang(de) .e-kpi__text, :lang(de) .e-heading, :lang(de) .e-step__title {
   -webkit-hyphens: auto;
   hyphens: auto;
@@ -742,7 +741,7 @@
    Release 24.11.2026
    ========================================================================== */
 
-/* Schalterleiste (Release 25.11.2026): gleiche Höhe und Trefferflächen wie Bento (site.css),
+/* Schalterleiste (Release 25.11.2026): gleiche Höhe und Trefferflächen wie in site.css,
    nur die Anmutung ist editorial – eckig, ohne Ring, Hover in Akzentfarbe */
 [data-view="editorial"] .bar-btn {
   border-radius: 0;

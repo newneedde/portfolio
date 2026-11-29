@@ -17,10 +17,10 @@
    solange es sichtbar ist. Bei „Bewegung reduzieren“ bleibt das Poster stehen (Abspielen per Steuerung).
    Öffentliche Videos (<video data-src="…mp4">) werden genauso nachgeladen, nur ohne Entschlüsselung.
 
-   Darstellung Editorial (Stand 11/2026): „Arbeiten“ 01–07 in neuer Reihenfolge.
+   Arbeiten 01–06 (Stand 11/2026):
    – #arbeit-01 (EN #work-01) ist öffentlich: <template id="arbeit-oeffentlich"> auf dieser Seite.
-   – #arbeit-02 … 07 liegen verschlüsselt in data.works; ohne Code erscheint an ihrer Stelle die Zugangsmaske.
-   Darstellung Bento: unverändert Referenz 01–07 aus data.pages hinter der Maske. */
+   – #arbeit-02 … 06 liegen verschlüsselt in data.works (Bilder eingebettet);
+     ohne Code erscheint an ihrer Stelle die Zugangsmaske. */
 (function () {
   var form = document.getElementById("gate-form");
   var input = document.getElementById("code");
@@ -42,16 +42,14 @@
     empty: "Please enter the access code.",
     load: "The content could not be loaded. Please try again later.",
     wrong: "That code doesn't match. Upper and lower case, spaces and hyphens don't matter.",
-    link: "This link is no longer valid. Please request access – I'll gladly send you a new one.",
-    nav: "References"
+    link: "This link is no longer valid. Please request access – I'll gladly send you a new one."
   } : {
     checking: "Arbeiten werden geöffnet …",
     https: "Dieser Bereich braucht eine sichere Verbindung (https). Bitte die Seite über die Webadresse öffnen.",
     empty: "Bitte den Zugangscode eingeben.",
     load: "Der Inhalt konnte nicht geladen werden. Bitte später erneut versuchen.",
     wrong: "Der Code passt nicht. Groß- und Kleinschreibung, Leerzeichen und Bindestriche spielen keine Rolle.",
-    link: "Dieser Link ist nicht mehr gültig. Fragen Sie gern den Zugang an – ich sende Ihnen einen neuen.",
-    nav: "Referenzen"
+    link: "Dieser Link ist nicht mehr gültig. Fragen Sie gern den Zugang an – ich sende Ihnen einen neuen."
   };
 
   // Muss exakt zu quelle-privat/zugang-erstellen.mjs passen
@@ -122,51 +120,7 @@
     try { return localStorage.getItem(STORE) || sessionStorage.getItem(STORE); } catch (x) { return null; }
   }
 
-  var data = null; // entschlüsselte Seiten
-
-  function pageId() {
-    var id = (location.hash || "").replace("#", "");
-    return data && data.pages[id] ? id : data.default;
-  }
-
-  // Navigation zu allen Referenzseiten (oben auf jeder Referenz)
-  function refNav(activeId) {
-    var nav = document.createElement("nav");
-    nav.className = "ref-nav c-full";
-    nav.setAttribute("aria-label", T.nav);
-    var list = document.createElement("ul");
-    (data.order || Object.keys(data.pages)).forEach(function (id) {
-      var li = document.createElement("li");
-      var a = document.createElement("a");
-      a.href = "#" + id;
-      var num = document.createElement("span");
-      num.className = "ref-nav__num";
-      num.textContent = data.pages[id].num || "";
-      a.appendChild(num);
-      a.appendChild(document.createTextNode(data.pages[id].nav || id));
-      if (id === activeId) a.setAttribute("aria-current", "page");
-      li.appendChild(a);
-      list.appendChild(li);
-    });
-    nav.appendChild(list);
-    return nav;
-  }
-
-  // Editorial-Fassung einer Referenz (pages[id].editorial) nutzt die Bilder der Bento-Fassung:
-  // <img data-ref="3"> bekommt Quelle, Maße und Alternativtext des 4. Bildes aus pages[id].main.
-  var bentoImgs = {};
-  function imagesOf(id) {
-    if (!bentoImgs[id]) {
-      var t = document.createElement("template");
-      t.innerHTML = data.pages[id].main;
-      bentoImgs[id] = t.content.querySelectorAll("img");
-    }
-    return bentoImgs[id];
-  }
-  function useEditorial(pg) {
-    return !!(pg.editorial && window.Editorial && window.Editorial.isEditorial());
-  }
-
+  var data = null; // entschlüsselter Inhalt: { works: { "arbeit-02": { html, title } … } }
 
   /* ---------- Videos ---------- */
   var reduceMotion = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
@@ -185,7 +139,7 @@
     }
     return mediaUrls[name];
   }
-  // Verschlüsselte Bilder (Scroll-Bühnen Arbeit 02): <img data-media="media-08"> – erst entschlüsseln, dann anzeigen
+  // Verschlüsselte Bilder (Design System, Mini Figure Out): <img data-media="media-08"> – erst entschlüsseln, dann anzeigen
   function setupImages(scope) {
     if (!unlocked) return;
     Array.prototype.forEach.call(scope.querySelectorAll("img[data-media]"), function (img) {
@@ -242,20 +196,13 @@
 
   /* ---------- Arbeiten (Editorial) ---------- */
   var WORKS = en
-    ? { prefix: "work", nav: "Work", names: ["Banking", "Design system", "Chat and video", "Basic alert", "Alerting", "Logistics", "Mini Figure Out"], suffix: " – Marc Schappach" }
-    : { prefix: "arbeit", nav: "Arbeiten", names: ["Banking", "Design System", "Chat und Video", "Basisalarm", "Alarmierung", "Logistik", "Mini Figure Out"], suffix: " – Marc Schappach" };
-  var BENTO_OF = [6, 1, 2, 3, 4, 5, 7]; // Arbeit n (1–7) → Bento-Referenz
-  var BENTO = en ? "reference" : "referenz";
+    ? { prefix: "work", nav: "Work", names: ["Banking", "Design system", "Basic alert", "Alerting", "Logistics", "Mini Figure Out"], suffix: " – Marc Schappach" }
+    : { prefix: "arbeit", nav: "Arbeiten", names: ["Banking", "Design System", "Basisalarm", "Alarmierung", "Logistik", "Mini Figure Out"], suffix: " – Marc Schappach" };
   function pad(n) { return (n < 10 ? "0" : "") + n; }
   function workNum(h) {
-    var m = /^(arbeit|work)-0?(\d)$/.exec(h || ""); if (m) return +m[2];
-    m = /^(referenz|reference)-0?(\d)$/.exec(h || ""); if (m) return BENTO_OF.indexOf(+m[2]) + 1 || 1;
-    return 1;
-  }
-  function bentoNum(h) {
-    var m = /^(referenz|reference)-0?(\d)$/.exec(h || ""); if (m) return +m[2];
-    m = /^(arbeit|work)-0?(\d)$/.exec(h || ""); if (m) return BENTO_OF[+m[2] - 1];
-    return null;
+    var m = /^(arbeit|work)-0?(\d)$/.exec(h || "");
+    var n = m ? +m[2] : 1;
+    return n >= 1 && n <= WORKS.names.length ? n : 1;
   }
   function workNav(active) {
     var nav = document.createElement("nav");
@@ -279,16 +226,15 @@
 
   var gateMain = document.getElementById("inhalt"); // Maske (wird bei Bedarf wieder eingesetzt)
   var gateTitle = document.title;
-  var lastView = null;
 
-  // Animierte Bilder (z. B. AVIF-Loops in Referenz 07): bei „Bewegung reduzieren“ das Standbild aus data-still zeigen
+  // Animierte Bilder (AVIF-Loops): bei „Bewegung reduzieren“ das Standbild aus data-still zeigen
   function stillImages(scope) {
     if (!reduceMotion) return;
     Array.prototype.forEach.call(scope.querySelectorAll("img[data-still]"), function (img) {
       img.src = img.getAttribute("data-still");
     });
   }
-  function place(next, keepPosition, title, editorial) {
+  function place(next, keepPosition, title) {
     stillImages(next);
     var docEl = document.documentElement;
     var ratio = keepPosition ? window.scrollY / Math.max(1, docEl.scrollHeight - window.innerHeight) : 0;
@@ -302,7 +248,7 @@
     if (active) {
       var r = active.getBoundingClientRect(), lr = list.getBoundingClientRect();
       var left = list.scrollLeft + (r.left - lr.left) - (list.clientWidth - r.width) / 2;
-      var smooth = editorial && !reduceMotion;
+      var smooth = !reduceMotion;
       if (list.scrollTo) list.scrollTo({ left: left, behavior: smooth ? "smooth" : "auto" }); else list.scrollLeft = left;
     }
     if (!keepPosition) {
@@ -312,7 +258,7 @@
     } else {
       window.scrollTo(0, Math.round(ratio * Math.max(0, docEl.scrollHeight - window.innerHeight)));
     }
-    if (editorial && window.Editorial) window.Editorial.enhance(next);
+    if (window.Editorial) window.Editorial.enhance(next);
     setupVideos(next);
     setupImages(next);
   }
@@ -321,7 +267,7 @@
     var old = gateMain.querySelector(".ref-nav");
     if (old) old.remove();
     if (active) gateMain.insertBefore(workNav(active), gateMain.firstChild);
-    place(gateMain, keepPosition, gateTitle, !!active);
+    place(gateMain, keepPosition, gateTitle);
   }
 
   function fromHtml(html) {
@@ -339,56 +285,23 @@
     } else {
       var w = data.works[WORKS.prefix + "-" + pad(n)];
       next = fromHtml(w.html);
-      var imgs = imagesOf(w.ref);
-      Array.prototype.forEach.call(next.querySelectorAll("img[data-ref]"), function (img) {
-        var src = imgs[parseInt(img.getAttribute("data-ref"), 10)];
-        if (!src) return;
-        img.src = src.getAttribute("src");
-        ["width", "height", "alt", "data-still"].forEach(function (a) {
-          if (!img.hasAttribute(a) && src.hasAttribute(a)) img.setAttribute(a, src.getAttribute(a));
-        });
-      });
       title = w.title;
     }
     next.insertBefore(workNav(n), next.firstChild);
-    place(next, keepPosition, title, true);
+    place(next, keepPosition, title);
   }
-
-  function renderBento(keepPosition) {
-    var n = bentoNum((location.hash || "").slice(1));
-    var id = n ? BENTO + "-" + pad(n) : data.default;
-    if (!data.pages[id]) id = data.default;
-    var pg = data.pages[id];
-    var next = fromHtml(pg.main);
-    next.insertBefore(refNav(id), next.firstChild);
-    place(next, keepPosition, pg.title, false);
-  }
-
-  function editorialView() { return !!(window.Editorial && window.Editorial.isEditorial()); }
 
   function route(keepPosition) {
-    keepPosition = keepPosition === true;
-    lastView = editorialView();
-    var h = (location.hash || "").slice(1);
-    if (lastView) {
-      var n = workNum(h);
-      if (n === 1 || (data && data.works && data.works[WORKS.prefix + "-" + pad(n)])) renderWork(n, keepPosition);
-      else showGate(n, keepPosition);
-    } else if (data) {
-      renderBento(keepPosition);
-    } else {
-      showGate(null, keepPosition);
-    }
+    var n = workNum((location.hash || "").slice(1));
+    if (n === 1 || (data && data.works[WORKS.prefix + "-" + pad(n)])) renderWork(n, keepPosition === true);
+    else showGate(n, keepPosition === true);
   }
-  var render = route;
 
   function show(payload) {
     data = payload;
     route();
   }
   window.addEventListener("hashchange", function () { route(false); });
-  // Darstellung gewechselt: dieselbe Arbeit in der anderen Fassung zeigen (Hell/Dunkel braucht keinen Neuaufbau)
-  document.addEventListener("themechange", function () { if (editorialView() !== lastView) route(true); });
 
   function fail(msg) {
     errorText.textContent = msg;
@@ -425,10 +338,10 @@
     }
   });
 
-  // 1) Einladungslink: Code steht im Anker (#show-me-more). Seitenanker (#referenz-02) sind keine Codes.
+  // 1) Einladungslink: Code steht im Anker (#show-me-more). Seitenanker (#arbeit-02) sind keine Codes.
   var hash = "";
   try { hash = decodeURIComponent((location.hash || "").slice(1)); } catch (e) {}
-  var isPageAnchor = /^(referenz|reference|arbeit|work)-\d+$/.test(hash) || hash === "inhalt";
+  var isPageAnchor = /^(arbeit|work)-\d+$/.test(hash) || hash === "inhalt";
   if (hash && !isPageAnchor) {
     try { history.replaceState(null, "", location.pathname + location.search); } catch (e) {}
     busy(true);
