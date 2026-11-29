@@ -144,7 +144,7 @@
     if (!unlocked) return;
     Array.prototype.forEach.call(scope.querySelectorAll("img[data-media]"), function (img) {
       if (img.getAttribute("src")) return;
-      mediaUrl(img.getAttribute("data-media"), "image/webp").then(function (url) { img.src = url; }).catch(function () {});
+      mediaUrl(img.getAttribute("data-media"), img.getAttribute("data-type") || "image/webp").then(function (url) { img.src = url; }).catch(function () {});
     });
   }
   var videoObservers = [];
