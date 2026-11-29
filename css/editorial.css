@@ -873,7 +873,7 @@ html { scroll-behavior: smooth; scroll-padding-top: 24px; }
   content: ""; position: absolute; z-index: 1; top: -7px; left: 50%; width: 4px; height: 4px; margin-left: -2px;
   border-radius: 50%; background: #3a3c44;
 }
-.e-scrolly:not(.is-active) .e-laptop__screen { overflow-y: auto; overscroll-behavior: contain; }
+
 .e-laptop__base {
   position: relative;
   height: 12px;
@@ -886,6 +886,10 @@ html { scroll-behavior: smooth; scroll-padding-top: 24px; }
   content: ""; position: absolute; top: 0; left: 50%; width: 16%; height: 5px; margin-left: -8%;
   border-radius: 0 0 8px 8px; background: rgba(0, 0, 0, 0.14);
 }
+.e-scrolly__frame { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 0 0; }
+/* Nur der Inhaltsbereich rechts der Navigation und unter der Kopfzeile scrollt */
+.e-scrolly__win { position: absolute; right: 0; bottom: 0; overflow: hidden; background: #fff; }
+.e-scrolly:not(.is-active) .e-scrolly__win { overflow-y: auto; overscroll-behavior: contain; }
 .e-scrolly__shot { display: block; width: 100%; height: auto; will-change: transform; }
 
 @media (min-width: 900px) {
@@ -1103,4 +1107,33 @@ html { scroll-behavior: smooth; scroll-padding-top: 24px; }
   :root[data-layout="split"] .e-ref--hero2 > .e-title + .e-sec + .e-sec .e-rise .e-sequence li,
   :root[data-layout="split"] .e-ref--hero2 > .e-title + .e-sec + .e-sec .e-rise .e-duo__media img { opacity: 1; transform: none; }
   :root[data-layout="split"] .e-ref--hero2 > .e-title + .e-sec + .e-sec > .e-fig:has(.e-stage--sequence) > figcaption { grid-column: 1 / -1; margin: 16px 0 var(--e-block); }
+}
+
+/* Arbeit 05: App-Animation als Bildfolge statt Video. Browser verkleinern Bilder in hoher Qualität,
+   Videos dagegen grob (feine App-Schrift wird bei 4-facher Verkleinerung pixelig). Drei 3x-Screens,
+   Überblendung und Tipp-Kreis per CSS, Zyklus 9 s (Expert → Extend → LCL). */
+.e-knhero__anim { overflow: hidden; background-size: cover; background-position: center; }
+.e-knhero__frame { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; }
+.e-knhero__frame--1 { opacity: 1; }
+.e-knhero__frame--2 { animation: kn-f2 9s linear infinite; }
+.e-knhero__frame--3 { animation: kn-f3 9s linear infinite; }
+@keyframes kn-f2 { 0%, 17.5% { opacity: 0; } 20%, 47.8% { opacity: 1; } 47.9%, 100% { opacity: 0; } }
+@keyframes kn-f3 { 0%, 45.3% { opacity: 0; } 47.8%, 73.1% { opacity: 1; } 75.6%, 100% { opacity: 0; } }
+.e-knhero__tap {
+  position: absolute; width: 11.2%; aspect-ratio: 1; margin: -5.6% 0 0 -5.6%; border-radius: 50%;
+  background: rgba(110, 110, 115, 0.38); box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.75);
+  opacity: 0; animation: kn-tap 9s linear infinite; pointer-events: none;
+}
+.e-knhero__tap--1 { left: 59.8%; top: 52.9%; animation-delay: 1.41s; }
+.e-knhero__tap--2 { left: 59.8%; top: 67.3%; animation-delay: 3.91s; }
+.e-knhero__tap--3 { left: 59.8%; top: 37.1%; animation-delay: 6.41s; }
+@keyframes kn-tap {
+  0% { opacity: 0; transform: scale(0.7); }
+  1% { opacity: 1; transform: scale(1); }
+  2.1% { opacity: 1; transform: scale(1); }
+  4.6% { opacity: 0; transform: scale(1.25); }
+  100% { opacity: 0; transform: scale(1.25); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .e-knhero__frame--2, .e-knhero__frame--3, .e-knhero__tap { animation: none; opacity: 0; }
 }

@@ -85,7 +85,8 @@
      später zurück, läuft er wieder nach oben. Mit der Maus darüber hält er an. */
   var scAll = [], scResizeT = 0;
   function scMake(st) {
-    var over = Math.max(0, st.shot.offsetHeight - st.screen.clientHeight);
+    var view = st.win || st.screen;
+    var over = Math.max(0, st.shot.offsetHeight - view.clientHeight);
     var old = st.anim, frac = 0, rate = 1, playing = false;
     if (old) {
       frac = (old.currentTime || 0) / st.dur; rate = old.playbackRate;
@@ -93,7 +94,7 @@
     }
     st.anim = null;
     if (over < 8) return;
-    st.dur = Math.min(24000, Math.max(8000, over / st.screen.clientHeight * 3200));
+    st.dur = Math.min(24000, Math.max(8000, over / view.clientHeight * 3200));
     st.anim = st.shot.animate(
       [{ transform: "translate3d(0,0,0)" }, { transform: "translate3d(0," + (-over) + "px,0)" }],
       { duration: st.dur, easing: "cubic-bezier(.45,0,.55,1)", fill: "both" });
@@ -116,7 +117,7 @@
       var screen = el.querySelector(".e-laptop__screen"), shot = el.querySelector(".e-scrolly__shot");
       if (!screen || !shot) return;
       el.classList.add("is-active");
-      var st = { el: el, screen: screen, shot: shot, anim: null, dur: 1, left: false, timer: 0, hover: false };
+      var st = { el: el, screen: screen, win: el.querySelector(".e-scrolly__win"), shot: shot, anim: null, dur: 1, left: false, timer: 0, hover: false };
       scAll.push(st);
       shot.addEventListener("load", function () { scMake(st); });
       if (shot.complete && shot.naturalHeight) scMake(st);
