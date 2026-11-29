@@ -484,7 +484,8 @@ html { scroll-behavior: smooth; scroll-padding-top: 24px; }
 @media (min-width: 900px) { .e-logos { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 48px 32px; } }
 
 /* Videos (Loop, startet im sichtbaren Bereich – Steuerung in gate.js) */
-.e-video { display: block; width: 100%; height: auto; background: var(--e-bg-surface); }
+/* Poster liegt zusätzlich als Hintergrund unter dem Video (gate.js): beim Wechsel Poster → Video entsteht keine Lücke */
+.e-video { display: block; width: 100%; height: auto; background-color: var(--e-bg-surface); background-size: 100% 100%; background-repeat: no-repeat; }
 .e-stage--video { padding: var(--e-stage-pad); }
 .e-video--browser {
   max-width: 1024px;
@@ -498,12 +499,14 @@ html { scroll-behavior: smooth; scroll-padding-top: 24px; }
   width: 272px;
   max-width: 100%;
   aspect-ratio: 778 / 1686;
-  border-radius: 30px;
-  background: #0d0d0d;
+  border-radius: 12.5% / 5.8%;
+  background-color: transparent;  /* keine dunklen Kanten an den Rundungen */
+  object-fit: cover;              /* Videos mit 1–2 px anderem Seitenverhältnis füllen die Fläche ganz */
 }
+/* Desktop: Phone in Originalgröße (390 pt), damit die App-Schrift lesbar bleibt (Video 780 px = 2x) */
 @media (min-width: 900px) {
   .e-stage--sequence { gap: 96px; flex-wrap: nowrap; }
-  .e-video--phone { width: 240px; }
+  .e-video--phone { width: min(380px, calc((100svh - 112px) * 0.4614)); }  /* passt auch auf Laptops mit 768–900 px Höhe ganz ins Bild */
 }
 /* Ablauf neben dem Banking-Video (Figma: Bühne Schritt 1); auf Mobile nur das Video */
 .e-sequence { display: none; margin: 0; padding: 0; list-style: none; width: 420px; max-width: 100%; }
@@ -928,7 +931,7 @@ html { scroll-behavior: smooth; scroll-padding-top: 24px; }
 .e-stage--plain { background: none; padding: 0; }
 .e-mfo-pair { display: flex; gap: 16px; justify-content: center; width: 100%; }
 .e-mfo-shot {
-  flex: 0 1 240px; min-width: 0; width: 100%; height: auto; aspect-ratio: 390 / 844;
+  flex: 0 1 min(380px, calc((100svh - 112px) * 0.462)); min-width: 0; width: 100%; height: auto; aspect-ratio: 390 / 844;
   border-radius: 12.5% / 5.8%; box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.08);
 }
 @media (min-width: 900px) { .e-mfo-pair { gap: 24px; } }

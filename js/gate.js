@@ -163,12 +163,16 @@
       var direct = v.getAttribute("data-src");
       if (!direct && !unlocked) { v.removeAttribute("data-loaded"); return; }
       (direct ? Promise.resolve(direct) : mediaUrl(v.getAttribute("data-media"))).then(function (url) {
+        v.preload = "auto"; // vollständig puffern, nicht erst beim Abspielen
         v.src = url;
         if (v.getAttribute("data-visible") && !reduceMotion) play(v);
       }).catch(function () { v.removeAttribute("data-loaded"); });
     }
     Array.prototype.forEach.call(videos, function (v) {
       v.muted = true; // Voraussetzung für Autoplay in allen Browsern
+      // Poster auch als Hintergrund: falls der Browser beim Laden kurz kein Bild zeigt, bleibt das Poster sichtbar
+      var post = v.getAttribute("poster");
+      if (post) v.style.backgroundImage = 'url("' + post + '")';
       if (reduceMotion) v.setAttribute("controls", "");
       // Poster = erstes Bild (kein Sprung beim Start); bei „Bewegung reduzieren“ stattdessen das Endbild
       if (reduceMotion && v.getAttribute("data-still")) v.setAttribute("poster", v.getAttribute("data-still"));
@@ -180,7 +184,7 @@
     // 1) Vorladen: sobald das Video 300 px vor dem sichtbaren Bereich ist
     var near = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) { if (en.isIntersecting) { load(en.target); near.unobserve(en.target); } });
-    }, { rootMargin: "300px 0px" });
+    }, { rootMargin: "150% 0px" });
     // 2) Abspielen nur, solange mindestens 40 % sichtbar sind
     var seen = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) {
@@ -192,6 +196,10 @@
     }, { threshold: [0, 0.4] });
     Array.prototype.forEach.call(videos, function (v) { near.observe(v); seen.observe(v); });
     videoObservers = [near, seen];
+    // 3) Danach alle übrigen Videos der Seite im Hintergrund laden, damit beim Scrollen alles bereitsteht
+    setTimeout(function () {
+      Array.prototype.forEach.call(videos, function (v) { if (document.contains(v)) load(v); });
+    }, 1500);
   }
 
   /* ---------- Arbeiten (Editorial) ---------- */
