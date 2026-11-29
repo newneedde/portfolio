@@ -951,3 +951,32 @@ html { scroll-behavior: smooth; scroll-padding-top: 24px; }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) .e-video--dialog { box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.08), 0 12px 32px rgba(0, 0, 0, 0.4); }
 }
+
+/* Arbeit 05 (Logistik): Titelbild = zwei Desktop-Screens auf blauer Fläche, App im Bezel ragt unten heraus.
+   Fläche ohne eingebrannte Rundung (Rundung per CSS); Video liegt unter dem Bezel, dessen Rahmen die Videoecken verdeckt */
+.e-knhero { position: relative; margin-bottom: 4%; }
+.e-knhero__bg { display: block; width: 100%; height: auto; aspect-ratio: 2304 / 1320; border-radius: 16px; background: #13236a; }
+@media (min-width: 900px) { .e-knhero__bg { border-radius: 24px; } }
+.e-knhero__phone {
+  position: absolute; left: 67.88%; top: 8.79%; width: 27.26%; aspect-ratio: 972 / 1987;
+  filter: drop-shadow(0 18px 36px rgba(0, 0, 0, 0.28));
+}
+.e-knhero__video {
+  position: absolute; left: 4.835%; top: 2.265%; width: 90.33%; height: 95.47%;
+  object-fit: cover; border-radius: 14.58% / 6.75%; background-color: #fff; background-size: 100% 100%;
+}
+.e-knhero__bezel { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+:root[data-theme="dark"] .e-knhero__phone { filter: drop-shadow(0 18px 40px rgba(0, 0, 0, 0.55)); }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .e-knhero__phone { filter: drop-shadow(0 18px 40px rgba(0, 0, 0, 0.55)); }
+}
+@media (max-width: 899px) {
+  .e-knhero { margin-bottom: 12%; }
+  .e-knhero__bg { aspect-ratio: 350 / 430; object-fit: cover; object-position: 0 0; }
+  .e-knhero__phone { left: auto; right: 6%; top: auto; bottom: -9%; width: 46%; }
+}
+/* Vier App-Screens nebeneinander (Arbeit 05, Schritt 3); auf Mobile 2 × 2 */
+@media (max-width: 899px) {
+  .e-mfo-pair--4 { flex-wrap: wrap; }
+  .e-mfo-pair--4 .e-mfo-shot { flex: 0 1 calc(50% - 8px); }
+}
