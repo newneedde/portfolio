@@ -1030,7 +1030,7 @@ html { scroll-behavior: smooth; scroll-padding-top: 24px; }
 :root[data-layout="split"] .e-display .e-it { font-style: normal; }
 
 /* Mini Figure Out: Duotone-Hintergrund in der Akzentfarbe der Ansicht (Lila-Fassung nur in „Kompakt“) */
-.e-mfohero__bg--lila { display: none; }
+:root:not([data-layout="split"]) .e-mfohero__bg--lila { display: none !important; }  /* Editorial (hell + dunkel) immer blau */
 :root[data-layout="split"] .e-mfohero__bg--blau { display: none !important; }
 :root[data-layout="split"] .e-mfohero__bg--light.e-mfohero__bg--lila { display: block; }
 :root[data-layout="split"][data-theme="dark"] .e-mfohero__bg--light.e-mfohero__bg--lila { display: none; }
